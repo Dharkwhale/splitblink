@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#efe7d6"/>
+  <g transform="translate(120 70)">
+    <rect x="0" y="0" width="160" height="230" fill="#f6f1e6" stroke="#1d1a13" stroke-width="4"/>
+    <line x1="20" y1="46" x2="140" y2="46" stroke="#c9bfa8" stroke-width="3" stroke-dasharray="5 6"/>
+    <line x1="20" y1="76" x2="120" y2="76" stroke="#1d1a13" stroke-width="4"/>
+    <line x1="20" y1="100" x2="110" y2="100" stroke="#1d1a13" stroke-width="4"/>
+    <line x1="20" y1="124" x2="100" y2="124" stroke="#1d1a13" stroke-width="4"/>
+    <line x1="20" y1="158" x2="140" y2="158" stroke="#1d1a13" stroke-width="3" stroke-dasharray="2 4"/>
+    <text x="20" y="196" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#c0392b">$</text>
+    <text x="140" y="196" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#1d1a13" text-anchor="end">SPLIT</text>
+  </g>
+  <text x="200" y="350" font-family="Georgia, serif" font-size="40" font-style="italic" font-weight="600" fill="#1d1a13" text-anchor="middle">guest check</text>
+</svg>

@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #efe7d6;
+  --color-paper-2: #f6f1e6;
+  --color-ink: #1d1a13;
+  --color-ink-soft: #7a715b;
+  --color-stamp: #c0392b;
+  --color-line: #c9bfa8;
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  --paper: #efe7d6;
+  --paper-2: #f6f1e6;
+  --ink: #1d1a13;
+  --ink-soft: #7a715b;
+  --stamp: #c0392b;
+  --line: #c9bfa8;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-mono), "Courier New", monospace;
+  /* Subtle paper grain: layered noise + warm vignette. */
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.5), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Receipt / ledger primitives ------------------------------------------- */
+
+/* Dotted leader between a label and its value, classic menu/receipt style. */
+.leader {
+  flex: 1;
+  margin: 0 0.5rem;
+  border-bottom: 2px dotted var(--line);
+  transform: translateY(-0.28em);
+}
+
+/* Sawtooth torn edge — applied ONLY to a thin strip, never the card body,
+   so it can't mask away content. */
+.torn-strip {
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000 25%, #000 0) 0 0 /
+    14px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000 25%, #000 0) 0 0 / 14px 100%;
+}
+
+/* Drop-shadow follows the alpha of masked children, so the torn strip casts a
+   torn shadow. */
+.receipt-shadow {
+  filter: drop-shadow(7px 9px 0 rgba(29, 26, 19, 0.13));
+}
+
+/* Perforated tear line with a notch punched out of each side. */
+.tear {
+  position: relative;
+  height: 0;
+  border-top: 2px dashed var(--line);
+}
+.tear::before,
+.tear::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper);
+  transform: translateY(-50%);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.tear::before {
+  left: -11px;
+}
+.tear::after {
+  right: -11px;
+}
+
+/* Faux barcode built from CSS gradient bars. */
+.barcode {
+  height: 46px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 7px,
+    transparent 7px 9px,
+    var(--ink) 9px 10px,
+    transparent 10px 13px,
+    var(--ink) 13px 16px,
+    transparent 16px 17px
+  );
+}
+
+/* Rubber stamp. */
+.stamp {
+  border: 3px solid var(--stamp);
+  color: var(--stamp);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  box-shadow: inset 0 0 0 2px rgba(192, 57, 43, 0.25);
+}
+
+/* Receipt input: bare, right-aligned, ledger feel. */
+.r-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  font-family: var(--font-mono), monospace;
+  text-align: right;
+  width: 100%;
+  padding: 0.1rem 0;
+}
+.r-input::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.6;
+}
+
+/* Page-load stagger. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}

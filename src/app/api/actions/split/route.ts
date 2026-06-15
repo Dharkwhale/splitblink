@@ -17,7 +17,7 @@ import {
   PublicKey,
   Transaction,
 } from "@solana/web3.js";
-import { ICON_URL, RPC_URL, USDC_DECIMALS, USDC_MINT } from "@/lib/constants";
+import { RPC_URL, USDC_DECIMALS, USDC_MINT } from "@/lib/constants";
 
 // Actions spec headers: CORS + X-Action-Version + X-Blockchain-Ids.
 // Using createActionHeaders() satisfies the ACTIONS_CORS_HEADERS requirement
@@ -100,9 +100,13 @@ export const GET = async (req: Request) => {
     const formattedShare = share.toFixed(2);
     const formattedTotal = total.toFixed(2);
 
+    // Resolve the icon against the actual request host so it works on
+    // localhost and the deployed origin without any env var.
+    const icon = new URL("/icon.svg", url.origin).toString();
+
     const payload: ActionGetResponse = {
       type: "action",
-      icon: ICON_URL,
+      icon,
       title: "Split the Bill",
       description: `$${formattedShare} USDC per person - splitting $${formattedTotal} ${people} way${people > 1 ? "s" : ""}. Pay your share directly on Solana devnet.`,
       label: `Pay My Share ($${formattedShare})`,

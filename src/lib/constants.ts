@@ -24,9 +24,3 @@ export const RPC_URL = process.env.SOLANA_RPC_URL ?? clusterApiUrl("devnet");
  */
 export const CLIENT_RPC_URL =
   process.env.NEXT_PUBLIC_RPC_URL ?? clusterApiUrl("devnet");
-
-/** Icon shown in the Blink card. Absolute URL is required by the Actions spec. */
-export const ICON_URL =
-  process.env.NEXT_PUBLIC_BASE_URL
-    ? `${process.env.NEXT_PUBLIC_BASE_URL}/icon.svg`
-    : "https://raw.githubusercontent.com/solana-labs/wallet-adapter/master/packages/wallets/icons/usdc.svg";

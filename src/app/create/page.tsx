@@ -43,14 +43,14 @@ export default function CreatePage() {
 
   const share = ready ? (totalNum / peopleNum).toFixed(2) : null;
 
-  const { rawUrl, blinkUrl } = useMemo(() => {
-    if (!ready) return { rawUrl: "", blinkUrl: "" };
+  const { rawUrl, payUrl } = useMemo(() => {
+    if (!ready) return { rawUrl: "", payUrl: "" };
     const origin = typeof window !== "undefined" ? window.location.origin : "";
     const raw = `${origin}/api/actions/split?total=${totalNum}&people=${peopleNum}&recipient=${recipient}`;
-    const blink = `https://dial.to/?action=${encodeURIComponent(
-      `solana-action:${raw}`
-    )}`;
-    return { rawUrl: raw, blinkUrl: blink };
+    // Self-hosted pay page — renders the interactive Blink card on our own
+    // domain, no third-party inspector required.
+    const pay = `${origin}/pay?total=${totalNum}&people=${peopleNum}&recipient=${recipient}`;
+    return { rawUrl: raw, payUrl: pay };
   }, [ready, totalNum, peopleNum, recipient]);
 
   async function copy(text: string, which: "blink" | "raw") {
@@ -177,16 +177,16 @@ export default function CreatePage() {
           <div className="rise mt-1 space-y-4 pt-7">
             <Stub
               n="A"
-              title="Shareable Blink link"
-              hint="Paste into X, WhatsApp, or any Blink-enabled app — it unfurls into a pay card. (Needs a public URL: deploy or tunnel, not localhost.)"
-              value={blinkUrl}
+              title="Shareable pay link"
+              hint="Share this anywhere. It opens an interactive pay card on this site — your guests connect a wallet and pay their share in USDC. No app needed."
+              value={payUrl}
               copied={copied === "blink"}
-              onCopy={() => copy(blinkUrl, "blink")}
+              onCopy={() => copy(payUrl, "blink")}
             />
             <Stub
               n="B"
               title="Raw action endpoint"
-              hint="Paste into dial.to/devnet to inspect the Blink."
+              hint="The underlying Solana Action API (for Blink inspectors / debugging)."
               value={rawUrl}
               copied={copied === "raw"}
               onCopy={() => copy(rawUrl, "raw")}
